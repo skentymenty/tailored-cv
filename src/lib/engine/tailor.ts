@@ -237,8 +237,10 @@ export function atsCheck(cv: Omit<TailoredCv, "ats" | "fit" | "aiStatus">): AtsR
 }
 
 /** Code-only tailoring: selection, fit score and ATS check. AI rewording is applied afterwards. */
-export function tailor(profile: Profile, listing: ParsedListing, opts: TailorOptions): TailoredCv {
+export function tailor(input: Profile, listing: ParsedListing, opts: TailorOptions): TailoredCv {
   const now = opts.now ?? new Date();
+  // Imported items the user has not confirmed yet never reach a CV.
+  const profile: Profile = { ...input, achievements: input.achievements.filter((a) => a.verified !== false && a.text.trim()) };
   const roles = selectItems(profile, listing, now);
   const skills = rankSkills(profile, listing);
   const projects = [...profile.projects]

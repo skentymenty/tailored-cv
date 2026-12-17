@@ -42,7 +42,9 @@ function properTerms(line: string): string[] {
 }
 
 const COMMON_CAPITALISED = new Set(
-  "we you our the this they team company role about apply benefits salary remote hybrid office london europe uk us usa monday friday".split(" "),
+  ("we you our the this they team company role about apply benefits salary remote hybrid office london europe uk us usa monday friday " +
+    "engineer developer manager senior junior lead head specialist analyst intern assistant associate officer director requirements nice")
+    .split(" "),
 );
 
 export function parseListing(raw: string): ParsedListing {
@@ -105,6 +107,14 @@ export function parseListing(raw: string): ParsedListing {
   // No explicit requirements section: treat the strongest terms as must-haves.
   if (!mustHave.length) mustHave = intro.slice(0, 8).map((e) => e.label);
 
+  // Show each keyword as the listing wrote it ("TypeScript", not "typescript").
+  const display = (label: string) => {
+    const esc = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return text.match(new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, "iu"))?.[0] ?? label;
+  };
+  for (const e of entries) e.label = display(e.label);
+  mustHave = mustHave.map(display);
+  const nice = niceToHave.map(display);
   const keywords = entries.slice(0, 30).map((e) => e.label);
 
   return {
@@ -112,7 +122,7 @@ export function parseListing(raw: string): ParsedListing {
     company: companyMatch?.[1]?.trim(),
     seniority,
     mustHave: mustHave.slice(0, 15),
-    niceToHave: niceToHave.slice(0, 10),
+    niceToHave: nice.slice(0, 10),
     keywords,
     language: guessLanguage(text),
   };

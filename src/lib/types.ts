@@ -159,9 +159,9 @@ export interface AtsReport {
 
 export type TemplateId = "classic" | "modern" | "compact";
 
-export function emptyProfile(): Profile {
+export function emptyProfile(id = "local"): Profile {
   return {
-    id: crypto.randomUUID(),
+    id,
     name: "",
     contact: {},
     roles: [],

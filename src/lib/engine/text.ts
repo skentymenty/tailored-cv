@@ -73,7 +73,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["data analysis", "data analytics", "analytics", "analysed", "analyzed", "analysis"],
   ["sales", "selling", "business development", "revenue growth"],
   ["budget", "budgeting", "p&l", "cost control", "forecasting"],
-  ["recruitment", "recruiting", "hiring", "talent acquisition"],
+  ["recruitment", "recruiting", "talent acquisition"],
   ["microsoft excel", "excel", "spreadsheets"],
   ["english", "αγγλικά"],
   ["greek", "ελληνικά"],
@@ -104,7 +104,7 @@ export function containsPhrase(text: string, phrase: string): boolean {
   return variants(phrase).some((v) => {
     if (!v) return false;
     const escaped = v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}($|[^\\p{L}\\p{N}])`, "u").test(hay);
+    return new RegExp(`(^|[^\\p{L}\\p{N}.])${escaped}($|[^\\p{L}\\p{N}])`, "u").test(hay);
   });
 }
 
