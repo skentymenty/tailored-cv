@@ -3,7 +3,7 @@ import { getServiceClient } from "../supabase/server";
 
 // Free-tier daily cap on AI calls, per signed-in user or per IP.
 export const FREE_DAILY_CAP = parseInt(process.env.FREE_DAILY_AI_CAP ?? "30", 10);
-export const FREE_DAILY_CV_CAP = parseInt(process.env.FREE_DAILY_CV_CAP ?? "5", 10);
+export const FREE_DAILY_CV_CAP = parseInt(process.env.FREE_DAILY_CV_CAP ?? "2", 10);
 
 const memory = new Map<string, number>();
 
